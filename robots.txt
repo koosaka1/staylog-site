@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koosaka1.github.io/staylog-site/sitemap.xml
