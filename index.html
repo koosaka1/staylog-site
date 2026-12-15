@@ -30,15 +30,34 @@
   <nav class="site" aria-label="Site"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/support/">Support</a></nav>
 </div></header>
 <main>
+<script>
+  // Visuals start in their "before" state only when they'll animate; without script or with
+  // Reduce Motion they show their finished state.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+</script>
+
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">For short-term rental hosts</p>
-    <h1>Get paid back for guest damage.</h1>
-    <p class="lede">Host Cover walks you through before-and-after photos of every room, flags damage in a tap, and builds the claim with the evidence and deadlines already sorted.</p>
-    <div class="actions">
-      <span class="button secondary" aria-disabled="true">Coming soon to the App Store</span>
-      <span class="muted small">iPhone · 1 month free on the annual plan</span>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">For short-term rental hosts</p>
+      <h1>Get paid back for guest damage.</h1>
+      <p class="lede">Host Cover walks you through before-and-after photos of every room, flags damage in a tap, and builds the claim with the evidence and deadlines already sorted.</p>
+      <div class="actions">
+        <span class="button secondary" aria-disabled="true">Coming soon to the App Store</span>
+        <span class="muted small">iPhone · 1 month free on the annual plan</span>
+      </div>
     </div>
+    <figure class="viz viz-wipe" aria-label="A rug photographed before a stay, then after checkout with a wine stain, which is flagged as damage.">
+      <div class="photo">
+        <img src="/assets/photos/rug-before.jpg" alt="" width="480" height="640">
+        <div class="after"><img src="/assets/photos/rug-after.jpg" alt="" width="480" height="640"></div>
+        <span class="wipe-line" aria-hidden="true"></span>
+        <span class="tag tag-before">Before · Nov 24</span>
+        <span class="tag tag-after">After · Nov 27</span>
+        <span class="ring" style="left:49%;top:65%" aria-hidden="true"></span>
+        <span class="callout" style="left:49%;top:79%">Wine stain · flagged</span>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -46,7 +65,7 @@
   <div class="wrap">
     <h2>Why damage claims fail</h2>
     <p class="lede">Most hosts take a few photos when something breaks. By then it's often too late to prove it.</p>
-    <div class="grid">
+    <div class="grid stagger">
       <div class="card">
         <h3>No before photo</h3>
         <p>A photo of the broken lamp doesn't show it was fine when the guest arrived. You need the same shot from before the stay.</p>
@@ -63,52 +82,155 @@
   </div>
 </section>
 
-<section id="how">
-  <div class="wrap">
-    <h2>How Host Cover works</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="step-number">1</span>
-        <h3>Sweep before each guest</h3>
-        <p>A guided walk through every room, shot by shot. Each shot is the same angle every time, so before and after line up.</p>
-      </div>
-      <div class="card">
-        <span class="step-number">2</span>
-        <h3>Sweep again after checkout</h3>
-        <p>Last time's photo is ghosted over the camera. Spot something broken or stained and flag it with a close-up in one tap.</p>
-      </div>
-      <div class="card">
-        <span class="step-number">3</span>
-        <h3>Send the claim on time</h3>
-        <p>Host Cover pairs the photos, totals your receipts, writes the message to the guest and reminds you before each deadline. Export a PDF evidence report when you need it.</p>
-      </div>
+<section class="feature" id="how">
+  <div class="wrap split">
+    <div>
+      <span class="step-number">1</span>
+      <h2>Sweep every room before each guest</h2>
+      <p class="lede">A guided walk through the house, shot by shot. Each shot is framed the same way every time, so before and after line up.</p>
+      <p class="muted">Set up your rooms once. Host Cover remembers every sofa, rug and lamp to photograph, and shows how far along you are.</p>
     </div>
+    <figure class="viz viz-sweep" aria-label="A room checklist: five shots in the living room are photographed one by one, and the room is marked done.">
+      <div class="screen">
+        <div class="screen-top"><span class="muted small">Pre-stay sweep</span><span class="muted small">Room 1 of 6</span></div>
+        <p class="screen-title">Living room</p>
+        <div class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <ol class="shots">
+          <li style="--i:0"><span class="tick"></span>Sofa and cushions</li>
+          <li style="--i:1"><span class="tick"></span>TV and remote</li>
+          <li style="--i:2"><span class="tick"></span>Rug</li>
+          <li style="--i:3"><span class="tick"></span>Coffee table</li>
+          <li style="--i:4"><span class="tick"></span>Walls and windows</li>
+        </ol>
+        <div class="screen-foot"><span class="count"><b data-count-to="5" data-step="500" data-delay="650">5</b> of 5 shots</span><span class="pill done-pill">Room done</span></div>
+      </div>
+    </figure>
   </div>
 </section>
 
-<section class="muted-band" id="evidence">
-  <div class="wrap narrow">
-    <h2>Evidence built to be believed</h2>
-    <ul>
-      <li>Sweep photos come only from the in-app camera, never the camera roll.</li>
-      <li>Originals are kept byte for byte, with a SHA-256 fingerprint of each file.</li>
-      <li>Every photo keeps its capture time and time zone, the iPhone that took it and, if you allow it, where.</li>
-      <li>A photo added later from your library is labeled as imported, with its own date.</li>
-    </ul>
+<section class="feature muted-band">
+  <div class="wrap split reverse">
+    <div>
+      <span class="step-number">2</span>
+      <h2>Line up the same shot after checkout</h2>
+      <p class="lede">Last time's photo is ghosted over the camera. Match it, and anything broken or stained stands out.</p>
+      <p class="muted">Flag it in one tap and add a close-up. The damage item keeps its before photo, its after photo and when each was taken.</p>
+    </div>
+    <figure class="viz viz-ghost" aria-label="The before photo of a lamp is ghosted over the camera and lines up with it, showing a crack in the lamp base, which is flagged.">
+      <div class="photo">
+        <img src="/assets/photos/lamp-after.jpg" alt="" width="480" height="640">
+        <img class="ghost" src="/assets/photos/lamp-before.jpg" alt="" width="480" height="640">
+        <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tag tag-live">Live camera · ghost on</span>
+        <span class="tag tag-lined">Lined up</span>
+        <span class="ring" style="left:61%;top:66%" aria-hidden="true"></span>
+        <span class="callout" style="left:61%;top:80%">Cracked lamp base · flagged</span>
+      </div>
+    </figure>
   </div>
 </section>
 
-<section id="privacy">
-  <div class="wrap narrow">
-    <h2>Your data stays yours</h2>
-    <p>There's no Host Cover account and no Host Cover server. Your listings, photos and claims live on your iPhone and in your own iCloud, so they're safe if you replace your phone. Host Cover counts which features are used, anonymously, and you can turn that off.</p>
+<section class="feature">
+  <div class="wrap split">
+    <div>
+      <span class="step-number">3</span>
+      <h2>Never miss a claim deadline</h2>
+      <p class="lede">The clock starts at checkout. Host Cover counts the days for you and reminds you before each one.</p>
+      <p class="muted">For an Airbnb stay, ask the guest to pay within 14 days, give them 24 hours, then file with AirCover, by day 30 at the latest.</p>
+    </div>
+    <figure class="viz viz-clock" aria-label="A timeline from checkout to day 14, ask the guest, and day 30, file with AirCover, with reminders arriving along the way.">
+      <div class="screen">
+        <div class="track" aria-hidden="true"><span class="fill"></span></div>
+        <ol class="stops">
+          <li style="--at:0%;--i:0"><span class="dot"></span><b>Checkout</b><span class="muted small">Day 0</span></li>
+          <li style="--at:46.7%;--i:1"><span class="dot"></span><b>Ask the guest</b><span class="muted small">By day 14</span></li>
+          <li style="--at:100%;--i:2"><span class="dot"></span><b>File with AirCover</b><span class="muted small">By day 30</span></li>
+        </ol>
+        <div class="banners">
+          <div class="banner" style="--i:0"><img src="/assets/icon-180.png" alt="" width="32" height="32"><div><b>Ask the guest to pay</b><span>3 days left to send the request</span></div></div>
+          <div class="banner" style="--i:1"><img src="/assets/icon-180.png" alt="" width="32" height="32"><div><b>The guest's 24 hours are up</b><span>File with AirCover now</span></div></div>
+        </div>
+      </div>
+    </figure>
   </div>
 </section>
 
-<section class="muted-band" id="pricing">
+<section class="feature muted-band">
+  <div class="wrap split reverse">
+    <div>
+      <span class="step-number">4</span>
+      <h2>A claim that's ready to send</h2>
+      <p class="lede">Add a receipt, a quote or a link for each item. Host Cover pairs the photos, adds up the total and writes the message to the guest.</p>
+      <p class="muted">When you need it, export a PDF evidence report with every photo, date and cost in one file.</p>
+    </div>
+    <figure class="viz viz-claim" aria-label="A claim packet with two damage items and their costs adds up to $420, every step is checked, and a PDF evidence report is ready.">
+      <div class="screen">
+        <p class="screen-title">Claim packet</p>
+        <ul class="items">
+          <li style="--i:0"><img src="/assets/photos/rug-after.jpg" alt="" width="48" height="48"><div><b>Wine stain on rug</b><span class="muted small">Cleaning receipt</span></div><span class="amount">$180</span></li>
+          <li style="--i:1"><img src="/assets/photos/lamp-after.jpg" alt="" width="48" height="48"><div><b>Cracked lamp base</b><span class="muted small">Replacement link</span></div><span class="amount">$240</span></li>
+        </ul>
+        <div class="total"><span>Claim total</span><b>$<span data-count-to="420" data-duration="1300" data-delay="400">420</span></b></div>
+        <ul class="checks">
+          <li style="--i:0"><span class="tick"></span>Before and after photos</li>
+          <li style="--i:1"><span class="tick"></span>Proof of cost</li>
+          <li style="--i:2"><span class="tick"></span>Message to the guest</li>
+        </ul>
+        <div class="pdf"><span class="pdf-icon" aria-hidden="true">PDF</span><div><b>Evidence report</b><span class="muted small">2 items · 4 photos</span></div></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="feature" id="evidence">
+  <div class="wrap split">
+    <div>
+      <h2>Evidence built to be believed</h2>
+      <ul class="plain">
+        <li>Sweep photos come only from the in-app camera, never the camera roll.</li>
+        <li>Originals are kept byte for byte, with a SHA-256 fingerprint of each file.</li>
+        <li>Every photo keeps its capture time and time zone, the iPhone that took it and, if you allow it, where.</li>
+        <li>A photo added later from your library is labeled as imported, with its own date.</li>
+      </ul>
+    </div>
+    <figure class="viz viz-proof" aria-label="A photo's record: when and where it was taken, on which iPhone, and its SHA-256 fingerprint, marked as the original file.">
+      <div class="screen">
+        <div class="proof-photo"><img src="/assets/photos/rug-before.jpg" alt="" width="480" height="640"><span class="pill seal">Original · unchanged</span></div>
+        <dl class="meta">
+          <div style="--i:0"><dt>Taken</dt><dd>Nov 24, 2:05 PM PST</dd></div>
+          <div style="--i:1"><dt>Camera</dt><dd>In-app, iPhone</dd></div>
+          <div style="--i:2"><dt>Location</dt><dd>Saved with the photo</dd></div>
+          <div style="--i:3"><dt>SHA-256</dt><dd class="hash" data-hash="9f2c41e07ab3d58c">9f2c41e07ab3d58c…</dd></div>
+        </dl>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="feature muted-band" id="privacy">
+  <div class="wrap split reverse">
+    <div>
+      <h2>Your data stays yours</h2>
+      <p class="lede">There's no Host Cover account and no Host Cover server.</p>
+      <p class="muted">Your listings, photos and claims live on your iPhone and in your own iCloud, so they're safe if you replace your phone. Host Cover counts which features are used, anonymously, and you can turn that off.</p>
+    </div>
+    <figure class="viz viz-private" aria-label="Your data moves only between your iPhone and your own iCloud. There is no Host Cover server.">
+      <div class="screen">
+        <div class="nodes">
+          <div class="node"><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18.5h4"/></svg></span><b>Your iPhone</b></div>
+          <div class="wire" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+          <div class="node"><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z"/></svg></span><b>Your iCloud</b></div>
+        </div>
+        <div class="no-server"><span class="node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg></span><div><b>Host Cover server</b><span class="muted small">There isn't one</span></div></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="pricing">
   <div class="wrap">
     <h2>One price for all your listings</h2>
-    <div class="price-row">
+    <div class="price-row stagger">
       <div class="card">
         <span class="pill">1 month free</span>
         <h3 style="margin-top:12px">Annual</h3>
@@ -125,7 +247,7 @@
   </div>
 </section>
 
-<section id="faq">
+<section class="muted-band" id="faq">
   <div class="wrap narrow">
     <h2>Questions</h2>
     <details>
@@ -154,6 +276,8 @@
     </details>
   </div>
 </section>
+
+<script src="/assets/landing.js" defer></script>
 
 </main>
 <footer class="site"><div class="wrap">
