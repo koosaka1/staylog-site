@@ -1,4 +1,4 @@
-/* Staylog site. Values come from DesignTokens (Palette.swift, Typography.swift); keep them in step. */
+/* Host Cover site. Values come from DesignTokens (Palette.swift, Typography.swift); keep them in step. */
 @font-face { font-family: Figtree; src: url("fonts/Figtree-Regular.ttf"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Figtree; src: url("fonts/Figtree-Medium.ttf"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Figtree; src: url("fonts/Figtree-SemiBold.ttf"); font-weight: 600; font-display: swap; }
