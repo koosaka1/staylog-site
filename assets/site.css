@@ -94,6 +94,10 @@ section.muted-band { background: var(--surface-muted); }
 }
 /* The lifetime launch offer, as in the app: white on brand-strong (5.2:1), a pink wash and a
    sweep of light that stops for reduced motion. */
+/* Holds a pill's place in a card without one, so every card's name and price line up. */
+.pill-spacer { visibility: hidden; }
+/* Stacked one per row (under 2 × 240px, the gap and 2 × 20px margins), there is nothing to line up with. */
+@media (max-width: 539px) { .pill-spacer { display: none; } .pill-spacer + h3 { margin-top: 0 !important; } }
 .pill-promo { background: var(--brand-strong); color: #FFFFFF; }
 .card-promo { position: relative; overflow: hidden; background: linear-gradient(135deg, #FFFFFF 0%, var(--brand-tint) 100%); }
 .card-promo::after {
