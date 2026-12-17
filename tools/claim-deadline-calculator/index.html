@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest damage claim deadline calculator for hosts | Host Cover</title>
+<meta name="description" content="Enter a checkout date and see the last day to ask the guest to pay for damage, when to escalate, and the final day to file. Add the dates to your calendar. Free.">
+<meta property="og:title" content="Guest damage claim deadline calculator for hosts | Host Cover">
+<meta property="og:description" content="Enter a checkout date and see the last day to ask the guest to pay for damage, when to escalate, and the final day to file. Add the dates to your calendar. Free.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Host Cover">
+<meta property="og:image" content="https://gethostcover.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Host Cover: before and after photos of a rug, the after photo showing a wine stain">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gethostcover.com/tools/claim-deadline-calculator/">
+<meta property="og:url" content="https://gethostcover.com/tools/claim-deadline-calculator/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Guest damage claim deadline calculator","description":"Enter a checkout date and see the last day to ask the guest to pay for damage, when to escalate, and the final day to file. Add the dates to your calendar. Free.","url":"https://gethostcover.com/tools/claim-deadline-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Host Cover"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Host Cover","item":"https://gethostcover.com/"},{"@type":"ListItem","position":2,"name":"Guest damage claim deadline calculator","item":"https://gethostcover.com/tools/claim-deadline-calculator/"}]}</script>
+
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/icon-180.png" alt="">Host Cover</a>
+  <nav class="site" aria-label="Site"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/support/">Support</a></nav>
+</div></header>
+<main>
+<article class="doc">
+  <div class="wrap narrow">
+    <p class="eyebrow">Free tool</p>
+    <h1>Guest damage claim deadline calculator</h1>
+    <p class="lede">Found damage after a stay? Enter the checkout date to see the days that decide whether you get paid back, then put them in your calendar.</p>
+
+    <form id="deadline-calculator" class="calc card" data-ask-days="14" data-support-days="14" data-file-days="30" data-response-hours="24">
+      <label for="checkout">Checkout date</label>
+      <input id="checkout" name="checkout" type="date" required>
+      <p class="small muted">For stays booked on Airbnb. Dates are counted in calendar days from checkout, as Airbnb counts them.</p>
+    </form>
+
+    <div id="deadline-results" class="calc-results" hidden aria-live="polite">
+      <h2>Your dates</h2>
+      <ol class="timeline"></ol>
+      <p><a id="deadline-ics" class="button secondary" href="#">Add both dates to your calendar</a></p>
+      <p class="small muted">Downloads a calendar file with the day-14 and day-30 dates, each with a reminder 2 days before. It opens in Apple Calendar or Outlook.</p>
+    </div>
+
+    <noscript><div class="note">The calculator needs JavaScript. The rule: ask the guest by 14 days after checkout; if they don't pay, ask Airbnb to step in right away, and no later than 30 days after checkout.</div></noscript>
+
+    <div class="note small">Based on Airbnb's help center and Host Damage Protection Terms as checked on Dec 13, 2026. Rules change, so check the sources below before you rely on a date. Host Cover isn't affiliated with Airbnb and this isn't legal advice.</div>
+
+    <h2>How the dates work</h2>
+    <h3>Day 14: ask the guest</h3>
+    <p>Airbnb asks hosts to request payment from the guest first, through the Resolution Center, within 14 days of checkout. Say what was damaged, when you found it and what it costs, with before and after photos and proof of the cost attached. The guest then has 24 hours to respond.</p>
+    <h3>Right after: ask Airbnb to step in</h3>
+    <p>If the guest declines, pays only part, or doesn't answer within 24 hours, you can ask Airbnb to get involved. Its Host Damage Protection Terms allow up to 30 days from checkout. Its help center is stricter: to involve Airbnb Support, send your documentation within 14 days of the damage. Escalate as soon as the guest's time is up rather than wait for day 30.</p>
+    <h3>Day 30: the outside limit</h3>
+    <p>After day 30, a payment request under Host Damage Protection is too late. Treat it as a hard stop, not a target.</p>
+
+    <h2>Questions hosts ask</h2>
+    <details>
+      <summary>Do I count from checkout or from when I found the damage?</summary>
+      <p>Count from checkout. That's what Airbnb's terms use, and it's the earliest date, so you're never late by counting from it.</p>
+    </details>
+    <details>
+      <summary>What if I didn't find the damage until later?</summary>
+      <p>The dates still run from checkout. Photograph it the moment you find it, note the date, and send the request the same day.</p>
+    </details>
+    <details>
+      <summary>Does this work for Vrbo or Booking.com stays?</summary>
+      <p>No. Each site has its own process and deadlines. These dates are only for stays booked on Airbnb.</p>
+    </details>
+    <details>
+      <summary>What do I need before I send the request?</summary>
+      <p>A before photo of the same item, after photos taken before cleaning, and proof of the cost: a receipt, a repair quote or a link to the same item. <a href="/guides/before-and-after-photos/">How to take before and after photos that hold up</a>.</p>
+    </details>
+
+    <h2>Never count days again</h2>
+    <p>Host Cover keeps these dates for every stay. It walks you through before and after photos room by room, pairs them when you flag damage, totals your receipts, writes the message to the guest, and reminds you before day 14 and day 30. <a href="/">See how it works</a>.</p>
+    <p><span class="button secondary" aria-disabled="true">Coming soon to the App Store</span></p>
+
+    <h2>Guides</h2>
+    <ul class="guide-list">
+      <li class="card"><h2 class="h3"><a href="/guides/damage-claim-deadlines/">Guest damage claims: the 14-day and 30-day deadlines</a></h2><p>When to ask a guest to pay for damage, when to escalate, and the photos and receipts a host needs. A plain guide for short-term rental hosts.</p></li>
+<li class="card"><h2 class="h3"><a href="/guides/file-aircover-damage-claim/">How to file an AirCover damage claim, step by step</a></h2><p>Ask the guest first, then ask Airbnb to step in. The steps, the deadlines, the evidence Airbnb asks for, and what Host damage protection does and doesn&#x27;t cover.</p></li>
+<li class="card"><h2 class="h3"><a href="/guides/before-and-after-photos/">Before and after photos that hold up in a damage claim</a></h2><p>When to photograph your rental, what to shoot, and how to keep the originals, so a damage claim shows what the room looked like before the guest arrived.</p></li>
+<li class="card"><h2 class="h3"><a href="/guides/guest-wont-pay-for-damage/">What to do when a guest won&#x27;t pay for damage</a></h2><p>A guest declined, paid part, or didn&#x27;t answer your request. What to do next, how fast, and how to make your claim stronger.</p></li>
+<li class="card"><h2 class="h3"><a href="/guides/turnover-photo-checklist/">Turnover photo checklist for short-term rentals, room by room</a></h2><p>What to photograph in every room before each guest arrives and after they leave, and what damage to look for, so a claim has the before and after photos it needs. Printable.</p></li>
+<li class="card"><h2 class="h3"><a href="/guides/vrbo-damage-claim/">Guest damage on Vrbo: deposits, damage protection and claims</a></h2><p>How Vrbo hosts get paid back for guest damage: the damage deposit, Property Damage Protection, Host with Confidence, the 14-day claim window, and how to file.</p></li>
+<li class="card"><h2 class="h3"><a href="/guides/how-much-to-charge-for-damage/">How much to charge a guest for damage, and how to prove it</a></h2><p>Repair or replace, why an old item is worth less than a new one, what counts as proof of cost, excess cleaning and wear and tear. How to put a fair, provable number on guest damage.</p></li>
+<li class="card"><h2 class="h3"><a href="/guides/security-deposits/">Security deposits for short-term rentals: what each booking site allows</a></h2><p>Can you charge a security deposit on Airbnb, Vrbo or Booking.com? What each site allows, how damage is paid back instead, and why your photos matter either way.</p></li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li><a href="https://www.airbnb.com/help/article/2869">Airbnb help center: Host Damage Protection Terms</a></li>
+      <li><a href="https://www.airbnb.com/help/article/279">Airbnb help center: Help article 279</a></li>
+      <li><a href="https://www.airbnb.com/help/article/767">Airbnb help center: Help article 767</a></li>
+    </ul>
+  </div>
+</article>
+<script src="/assets/deadlines.js" defer></script>
+
+</main>
+<footer class="site"><div class="wrap">
+  <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/tools/claim-deadline-calculator/">Deadline calculator</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
+  <p style="margin-top:16px">Host Cover is independent and isn't affiliated with, endorsed or sponsored by Airbnb, Vrbo or Booking.com. It organizes evidence and doesn't guarantee a claim is paid.</p>
+  <p>Host Cover is made by TAO FL LLC.</p>
+</div></footer>
+</body>
+</html>
