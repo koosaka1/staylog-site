@@ -393,3 +393,7 @@ button.button { font-family: inherit; cursor: pointer; }
 .table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--divider); }
 .table-wrap th { font-weight: 600; border-bottom: 1.5px solid var(--card-border); }
 .table-wrap td:first-child { font-weight: 600; }
+
+/* ---------- Press kit ---------- */
+.press-shots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 20px 0 8px; }
+.press-shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--card-border); }
