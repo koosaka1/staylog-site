@@ -254,6 +254,41 @@
   </div>
 </section>
 
+<section id="vent">
+  <div class="wrap" data-vent data-api="https://api.gethostcover.com" data-sitekey="0x4AAAAAAG19hALjGyVmm28j">
+    <p class="eyebrow">Vent board</p>
+    <h2>Had a stay go sideways?</h2>
+    <p class="lede">Tell other hosts what happened. We read every story before it goes up and take out names and addresses.</p>
+    <div class="split vent-split">
+      <div><form class="card vent-form" data-vent-form novalidate>
+      <label for="vent-text">What happened?</label>
+      <textarea id="vent-text" name="text" rows="6" maxlength="1500" required placeholder="The stay, what you found, what happened next."></textarea>
+      <p class="small muted vent-count" data-vent-count aria-live="polite"></p>
+      <div class="vent-row">
+        <div><label for="vent-kind">What kind</label><select id="vent-kind" name="kind"><option value="">Choose one (optional)</option><option value="damage">Damage</option><option value="mess">Mess or extra cleaning</option><option value="rules">House rules broken</option><option value="claim">Claim denied or stuck</option><option value="other">Other</option></select></div>
+        <div><label for="vent-platform">Booked through</label><select id="vent-platform" name="platform"><option value="">Choose one (optional)</option><option value="airbnb">Airbnb</option><option value="vrbo">Vrbo</option><option value="booking">Booking.com</option><option value="direct">Direct booking</option><option value="other">Another site</option></select></div>
+      </div>
+      <div class="vent-hp" aria-hidden="true"><label for="vent-website">Leave this empty</label><input id="vent-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="vent-check" data-vent-check></div>
+      <p class="vent-message" data-vent-message role="alert" hidden></p>
+      <button type="submit" class="button">Post your story</button>
+      <p class="small muted">Leave out names, addresses and listing links; we take out any we find. By posting you agree to our <a href="/terms/">terms</a>, and our <a href="/privacy/">privacy policy</a> says what's kept.</p>
+    </form>
+    <div class="card vent-thanks" data-vent-thanks hidden>
+      <h3>Thanks for posting</h3>
+      <p>We read every story before it goes up, usually within a day, and take out names and addresses. Stories like yours help us build Host Cover.</p>
+      <button type="button" class="button secondary">Post another story</button>
+    </div>
+    <noscript><p class="note small">Posting needs JavaScript. You can also email your story to us from the <a href="/support/">support page</a>.</p></noscript>
+    <script src="/assets/vent.js" defer></script></div>
+      <div>
+        <ul class="vent-list" data-vent-list data-limit="3" data-empty="No stories yet. Yours could be the first."></ul>
+        <p><a href="/vent/">Read all the stories</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="muted-band" id="faq">
   <div class="wrap narrow">
     <h2>Questions</h2>
@@ -288,7 +323,7 @@
 
 </main>
 <footer class="site"><div class="wrap">
-  <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/tools/claim-deadline-calculator/">Deadline calculator</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/press/">Press</a></nav>
+  <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/tools/claim-deadline-calculator/">Deadline calculator</a><a href="/vent/">Vent board</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="/press/">Press</a></nav>
   <p style="margin-top:16px">Host Cover is independent and isn't affiliated with, endorsed or sponsored by Airbnb, Vrbo or Booking.com. It organizes evidence and doesn't guarantee a claim is paid.</p>
   <p>Host Cover is made by TAO FL LLC.</p>
 </div></footer>

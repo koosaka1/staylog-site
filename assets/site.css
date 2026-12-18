@@ -397,3 +397,33 @@ button.button { font-family: inherit; cursor: pointer; }
 /* ---------- Press kit ---------- */
 .press-shots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 20px 0 8px; }
 .press-shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--card-border); }
+
+/* ---------- Vent board ---------- */
+.vent-split { align-items: start; margin-top: 28px; }
+.vent-form label { display: block; font-weight: 600; margin-bottom: 8px; }
+.vent-form textarea, .vent-form select {
+  width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--card-border); border-radius: 12px; padding: 12px 14px; min-height: 48px;
+}
+.vent-form textarea { resize: vertical; line-height: 1.45; }
+.vent-form textarea:focus-visible, .vent-form select:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-color: var(--brand); }
+.vent-count { margin: 6px 0 16px; }
+.vent-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.vent-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.vent-check:empty { display: none; }
+.vent-check { margin-bottom: 16px; }
+.vent-form .button { border: 0; cursor: pointer; }
+.vent-form .button:disabled { opacity: .6; cursor: default; }
+.vent-form > .small:last-child { margin: 16px 0 0; }
+.vent-message { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--surface-muted); }
+.vent-message.error { background: var(--brand-tint); }
+.vent-thanks h3 { margin-top: 0; }
+.vent-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 16px; }
+.vent-story { padding: 20px 22px; }
+.vent-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+.vent-meta .pill { background: var(--surface-muted); color: var(--ink); }
+.vent-text { margin: 0; white-space: pre-line; }
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--brand-strong); text-decoration: underline; cursor: pointer; min-height: 44px; }
+@media (max-width: 640px) { .vent-row { grid-template-columns: 1fr; } }
+
+[hidden] { display: none !important; }
