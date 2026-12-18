@@ -131,7 +131,7 @@
         // The check may still be running; wait briefly for it.
         for (let i = 0; i < 20 && !token; i++) await new Promise((r) => setTimeout(r, 250));
       }
-      if (!token) return showMessage("The spam check is still running. Give it a moment, then post again.");
+      if (!token) return showMessage("Finish the spam check above, then post again.");
       button.disabled = true;
       button.textContent = "Posting…";
       try {
