@@ -103,7 +103,14 @@
             sitekey: siteKey, appearance: "interaction-only", size: "flexible",
             callback: (t) => { token = t; },
             "expired-callback": () => { token = ""; },
-            "error-callback": () => { token = ""; },
+            "error-callback": () => {
+              token = "";
+              showMessage("The spam check didn't go through in this browser. ", "Try again", () => {
+                message.hidden = true;
+                turnstile.reset(widget);
+              });
+              return true;
+            },
           });
         }
       } catch {
@@ -131,7 +138,7 @@
         // The check may still be running; wait briefly for it.
         for (let i = 0; i < 20 && !token; i++) await new Promise((r) => setTimeout(r, 250));
       }
-      if (!token) return showMessage("Finish the spam check above, then post again.");
+      if (!token) return showMessage("Finish the spam check above, then post again. If it keeps failing, try another browser, such as Safari or Chrome.");
       button.disabled = true;
       button.textContent = "Posting…";
       try {
