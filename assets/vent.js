@@ -89,11 +89,21 @@
     const message = form.querySelector("[data-vent-message]");
     const button = form.querySelector("button[type=submit]");
     const check = form.querySelector("[data-vent-check]");
-    let widget = null, token = "";
+    let widget = null, token = "", failedCode = "", waiting = null;
 
     const updateCount = () => { count.textContent = `${text.value.trim().length} of 1,500 characters`; };
     text.addEventListener("input", updateCount);
     updateCount();
+
+    function showCheckFailed() {
+      const code = failedCode ? ` (code ${failedCode})` : "";
+      showMessage(`The spam check didn't go through${code}. `, "Try again", () => {
+        message.hidden = true;
+        failedCode = "";
+        if (window.turnstile && widget !== null) window.turnstile.reset(widget);
+        form.requestSubmit();
+      });
+    }
 
     async function renderCheck() {
       try {
@@ -101,20 +111,21 @@
         if (widget === null) {
           widget = turnstile.render(check, {
             sitekey: siteKey, appearance: "interaction-only", size: "flexible",
-            callback: (t) => { token = t; },
+            callback: (t) => { token = t; failedCode = ""; if (waiting) waiting(); },
             "expired-callback": () => { token = ""; },
-            "error-callback": () => {
+            "error-callback": (code) => {
               token = "";
-              showMessage("The spam check didn't go through in this browser. ", "Try again", () => {
-                message.hidden = true;
-                turnstile.reset(widget);
-              });
+              failedCode = String(code || "");
+              if (waiting) waiting();
+              else showCheckFailed();
               return true;
             },
           });
         }
+        return true;
       } catch {
-        showMessage("The spam check couldn't load, so posting is off for now. ", "Try again", renderCheck);
+        showMessage("The spam check couldn't load. Check your connection. ", "Try again", () => form.requestSubmit());
+        return false;
       }
     }
     // Load the check only when someone starts writing, so readers never load it.
@@ -127,19 +138,31 @@
       message.hidden = false;
     }
 
+    // Wait for the check to pass or fail, up to 30 seconds; a phone can take a while.
+    function waitForCheck() {
+      if (token || failedCode) return Promise.resolve();
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => { waiting = null; resolve(); }, 30000);
+        waiting = () => { clearTimeout(timer); waiting = null; resolve(); };
+      });
+    }
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       message.hidden = true;
       const story = text.value.trim();
       if (story.length < 20) return showMessage(ERRORS.text_short);
       if (story.length > 1500) return showMessage(ERRORS.text_long);
-      await renderCheck();
-      if (!token && window.turnstile && widget !== null) {
-        // The check may still be running; wait briefly for it.
-        for (let i = 0; i < 20 && !token; i++) await new Promise((r) => setTimeout(r, 250));
-      }
-      if (!token) return showMessage("Finish the spam check above, then post again. If it keeps failing, try another browser, such as Safari or Chrome.");
+      if (!(await renderCheck())) return;
       button.disabled = true;
+      button.textContent = "Checking…";
+      await waitForCheck();
+      if (!token) {
+        button.disabled = false;
+        button.textContent = "Post your story";
+        if (failedCode) return showCheckFailed();
+        return showMessage("The spam check is taking too long. If a box appeared above, tick it. ", "Try again", () => form.requestSubmit());
+      }
       button.textContent = "Posting…";
       try {
         const response = await fetch(`${api}/stories`, {
