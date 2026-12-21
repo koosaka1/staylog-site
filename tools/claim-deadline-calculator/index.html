@@ -36,7 +36,7 @@
     <h1>Guest damage claim deadline calculator</h1>
     <p class="lede">Found damage after a stay? Enter the checkout date to see the days that decide whether you get paid back, then put them in your calendar.</p>
 
-    <form id="deadline-calculator" class="calc card" data-ask-days="14" data-support-days="14" data-file-days="30" data-response-hours="24">
+    <form id="deadline-calculator" class="calc card" data-ask-days="14" data-ask-target-days="12" data-support-days="14" data-file-days="30" data-response-hours="24">
       <label for="checkout">Checkout date</label>
       <input id="checkout" name="checkout" type="date" required>
       <p class="small muted">For stays booked on Airbnb. Dates are counted in calendar days from checkout, as Airbnb counts them.</p>
@@ -49,7 +49,7 @@
       <p class="small muted">Downloads a calendar file with the day-14 and day-30 dates, each with a reminder 2 days before. It opens in Apple Calendar or Outlook.</p>
     </div>
 
-    <noscript><div class="note">The calculator needs JavaScript. The rule: ask the guest by 14 days after checkout; if they don't pay, ask Airbnb to step in right away, and no later than 30 days after checkout.</div></noscript>
+    <noscript><div class="note">The calculator needs JavaScript. The rule: ask the guest by 14 days after checkout (aim for day 12, so their 24 hours end in time). If they don't pay, ask Airbnb to step in right away: its help center wants your evidence within 14 days of the damage, and its terms allow no later than 30 days after checkout.</div></noscript>
 
     <div class="note small">Based on Airbnb's help center and Host Damage Protection Terms as checked on Dec 13, 2026. Rules change, so check the sources below before you rely on a date. Host Cover isn't affiliated with Airbnb and this isn't legal advice.</div>
 
@@ -65,7 +65,7 @@
     <h2>Questions hosts ask</h2>
     <details>
       <summary>Do I count from checkout or from when I found the damage?</summary>
-      <p>Count from checkout. That's what Airbnb's terms use, and it's the earliest date, so you're never late by counting from it.</p>
+      <p>Count from checkout for Airbnb's terms. Its help center counts its 14 days from the damage itself, which can be before checkout on a longer stay, so if you know when it happened, count from that day.</p>
     </details>
     <details>
       <summary>What if I didn't find the damage until later?</summary>
@@ -105,7 +105,7 @@
     </ul>
   </div>
 </article>
-<script src="/assets/deadlines.js?v=c01adff362" defer></script>
+<script src="/assets/deadlines.js?v=14e4b72fa0" defer></script>
 
 </main>
 <footer class="site"><div class="wrap">

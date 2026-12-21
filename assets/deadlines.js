@@ -9,6 +9,7 @@
   if (!form) return;
 
   var askDays = Number(form.dataset.askDays);
+  var askTargetDays = Number(form.dataset.askTargetDays);
   var supportDays = Number(form.dataset.supportDays);
   var fileDays = Number(form.dataset.fileDays);
   var input = form.querySelector("input[type=date]");
@@ -137,10 +138,15 @@
     results.hidden = !checkout;
     if (!checkout) return;
     var askBy = addDays(checkout, askDays);
+    var askTarget = addDays(checkout, Math.min(askTargetDays, askDays));
     var supportBy = addDays(checkout, Math.min(supportDays, fileDays));
     var fileBy = addDays(checkout, fileDays);
 
-    var askTitle = "Ask the guest to pay for damage";
+    var targetTitle = "Aim to ask the guest to pay for damage";
+    var targetDetails = "Send the guest a payment request in Airbnb's Resolution Center by today (" + askTargetDays +
+      " days after the " + MONTHS[checkout.getMonth()] + " " + checkout.getDate() + " checkout), so their " +
+      form.dataset.responseHours + " hours to answer end before Airbnb's day " + askDays + ". Attach before and after photos and proof of cost.";
+    var askTitle = "Last day to ask the guest to pay for damage";
     var askDetails = "Last day to send the guest a payment request in Airbnb's Resolution Center (" + askDays +
       " days after the " + MONTHS[checkout.getMonth()] + " " + checkout.getDate() + " checkout). Attach before and after photos and proof of cost.";
     var fileTitle = "Last day to ask Airbnb to step in";
@@ -152,17 +158,21 @@
     list.innerHTML = "";
     list.appendChild(row(label(checkout), "Checkout",
       "Take your after photos before the cleaner resets the room. A close-up of each damaged item, plus a wide shot.", null, null));
-    list.appendChild(row(label(askBy), "Ask the guest to pay, day " + askDays,
+    list.appendChild(row(label(askTarget), "Aim to ask the guest to pay, day " + askTargetDays,
       "Send the request through the Resolution Center with your photos and receipts. The guest has " +
-      form.dataset.responseHours + " hours to respond.", askBy, googleLink(askTitle, askBy, askDetails)));
+      form.dataset.responseHours + " hours to respond, and asking by now lets that finish before Airbnb's day " + askDays + ".",
+      askTarget, googleLink(targetTitle, askTarget, targetDetails)));
+    list.appendChild(row(label(askBy), "Airbnb's last day to ask the guest, day " + askDays,
+      "After this, Airbnb can refuse to consider the claim.", askBy, googleLink(askTitle, askBy, askDetails)));
     list.appendChild(row(form.dataset.responseHours + " hours after you ask", "Ask Airbnb to step in, right away",
       "If the guest declines, pays only part, or doesn't answer, escalate then. Airbnb's help center asks for your documentation within " +
-      supportDays + " days of the damage, which is " + label(supportBy) + " if you count from checkout.", null, null));
+      supportDays + " days of the damage: no later than " + label(supportBy) + ", and earlier if the damage happened before checkout.", null, null));
     list.appendChild(row(label(fileBy), "Last day to ask Airbnb to step in, day " + fileDays,
       "The outside limit in Airbnb's Host Damage Protection Terms. Don't plan to use it.", fileBy, googleLink(fileTitle, fileBy, fileDetails)));
 
     if (download) URL.revokeObjectURL(download);
     download = URL.createObjectURL(new Blob([icsFile([
+      { day: askTarget, title: targetTitle, details: targetDetails },
       { day: askBy, title: askTitle, details: askDetails },
       { day: fileBy, title: fileTitle, details: fileDetails }
     ])], { type: "text/calendar" }));
