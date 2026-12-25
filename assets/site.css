@@ -252,15 +252,31 @@ ul.plain li { margin-bottom: 10px; }
 .stops .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 6px solid var(--brand); margin-bottom: 10px;
   transition: transform .4s cubic-bezier(.2, 1.4, .4, 1) calc(.3s + var(--i) * 1.15s); }
 .stops b { font-weight: 600; }
-.banners { display: grid; gap: 10px; margin-top: 8px; }
-.banner { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--surface-muted);
-  transition: transform .5s cubic-bezier(.2, 1.2, .4, 1) calc(1.3s + var(--i) * 1.1s), opacity .4s calc(1.3s + var(--i) * 1.1s); }
-.banner img { width: 32px; height: 32px; border-radius: 8px; flex: none; }
-.banner b { display: block; font-size: 15px; }
-.banner span { display: block; font-size: 14px; color: var(--secondary); }
 .motion .viz-clock:not(.is-in) .fill { transform: scaleX(0); transition: none; }
 .motion .viz-clock:not(.is-in) .dot { transform: scale(.4); transition: none; }
-.motion .viz-clock:not(.is-in) .banner { transform: translateY(-14px); opacity: 0; transition: none; }
+/* Reminders as a lock-screen stack: the front one leaves upward, the rest move forward. */
+.notif-stack { position: relative; height: 180px; margin-top: 4px; padding: 16px 14px 0; border-radius: 20px;
+  background: linear-gradient(160deg, #3A3F4A 0%, #23262D 100%); overflow: hidden;
+  transition: opacity .5s 1.2s, transform .6s cubic-bezier(.2, 1.2, .4, 1) 1.2s; }
+.notif { position: absolute; left: 14px; right: 14px; top: 16px; height: 126px; display: flex; gap: 12px; align-items: flex-start;
+  padding: 13px 14px; border-radius: 18px; background: var(--surface); box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+  transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.3, .9, .3, 1), opacity .5s ease; }
+.notif img { width: 38px; height: 38px; border-radius: 9px; flex: none; }
+.notif > div { min-width: 0; flex: 1; transition: opacity .3s ease; }
+.notif p { margin: 0; }
+.notif-head { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 1.3; }
+.notif-head b { font-weight: 700; }
+.notif-head span { color: var(--secondary); white-space: nowrap; }
+.notif-body { font-size: 15px; line-height: 1.3; margin-top: 2px !important;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.notif[data-pos="0"] { z-index: 3; }
+.notif[data-pos="1"] { z-index: 2; transform: translateY(11px) scale(.94); opacity: .8; }
+.notif[data-pos="2"] { z-index: 1; transform: translateY(22px) scale(.88); opacity: .55; }
+.notif[data-pos="3"] { z-index: 0; transform: translateY(22px) scale(.88); opacity: 0; }
+.notif[data-pos="out"] { z-index: 4; transform: translateY(-70px) scale(1.02); opacity: 0; }
+.notif > img { transition: opacity .3s ease; }
+.notif:not([data-pos="0"]):not([data-pos="out"]) > * { opacity: 0; }
+.motion .viz-clock:not(.is-in) .notif-stack { opacity: 0; transform: translateY(-14px); transition: none; }
 
 /* 5. Claim: items arrive, the total adds up, steps tick, the report is ready */
 .items { list-style: none; margin: 0; padding: 0; }
@@ -339,6 +355,9 @@ ul.plain li { margin-bottom: 10px; }
 @media (max-width: 400px) {
   .screen { padding: 18px; }
   .stops li { width: 92px; font-size: 14px; }
+  .notif-stack { height: 198px; }
+  .notif { height: 144px; }
+  .notif-body { -webkit-line-clamp: 5; }
 }
 
 /* ---------- Claim deadline calculator (/tools/claim-deadline-calculator/) ---------- */

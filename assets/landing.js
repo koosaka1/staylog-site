@@ -43,11 +43,28 @@
     });
   }
 
+  // A stack of cards: every few seconds the front card leaves and the next comes forward.
+  function rotate(root, stack) {
+    const cards = [...stack.children], every = Number(stack.dataset.rotate);
+    const place = (front) => cards.forEach((c, i) => { c.dataset.pos = String(Math.min((i - front + cards.length) % cards.length, 3)); });
+    let front = 0;
+    place(front);
+    later(root, every + 1200, function step() {
+      const leaving = cards[front];
+      front = (front + 1) % cards.length;
+      place(front);
+      leaving.dataset.pos = "out";
+      later(root, 650, () => { if (leaving !== cards[front]) leaving.dataset.pos = "3"; });
+      later(root, every, step);
+    });
+  }
+
   function enter(el) {
     timers.set(el, []);
     // Reset to the starting state, then start on the next frame so every transition plays.
     el.querySelectorAll("[data-count-to]").forEach((n) => countUp(el, n));
     el.querySelectorAll("[data-hash]").forEach((n) => scramble(el, n));
+    el.querySelectorAll("[data-rotate]").forEach((n) => rotate(el, n));
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-in")));
   }
   function leave(el) {
@@ -55,6 +72,7 @@
     el.classList.remove("is-in");
     el.querySelectorAll("[data-count-to]").forEach((n) => { n.textContent = n.dataset.countTo; });
     el.querySelectorAll("[data-hash]").forEach((n) => { n.textContent = n.dataset.hash + "…"; });
+    el.querySelectorAll("[data-rotate]").forEach((n) => { [...n.children].forEach((c, i) => { c.dataset.pos = String(Math.min(i, 3)); }); });
   }
 
   const seen = new WeakSet();

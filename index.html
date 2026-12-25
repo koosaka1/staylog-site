@@ -21,7 +21,7 @@
 
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=da28777c82">
+<link rel="stylesheet" href="/assets/site.css?v=c3ab3fafef">
 
 </head>
 <body>
@@ -135,10 +135,10 @@
     <div>
       <span class="step-number">3</span>
       <h2>Never miss a claim deadline</h2>
-      <p class="lede">The clock starts at checkout. Host Cover counts the days for you and reminds you before each one.</p>
+      <p class="lede">The clock starts at checkout. Host Cover counts the days for you and sends a reminder to your lock screen before each one.</p>
       <p class="muted">For an Airbnb stay, ask the guest to pay within 14 days and give them 24 hours. Then file with AirCover right away: Airbnb's help center wants your evidence within 14 days of the damage, and its terms allow day 30 at the latest.</p>
     </div>
-    <figure class="viz viz-clock" aria-label="A timeline from checkout to day 14, ask the guest, and day 30, file with AirCover, with reminders arriving along the way.">
+    <figure class="viz viz-clock" aria-label="A timeline from checkout to day 14, ask the guest, and day 30, file with AirCover. Below it, Host Cover reminders rotate on a lock screen: take pre-stay photos on check-in day, sweep at checkout, 4 days left to ask the guest to pay, did the guest pay, file with AirCover today, and a weekly summary.">
       <div class="screen">
         <div class="track" aria-hidden="true"><span class="fill"></span></div>
         <ol class="stops">
@@ -146,9 +146,13 @@
           <li style="--at:46.7%;--i:1"><span class="dot"></span><b>Ask the guest</b><span class="muted small">By day 14</span></li>
           <li style="--at:100%;--i:2"><span class="dot"></span><b>File with AirCover</b><span class="muted small">By day 30</span></li>
         </ol>
-        <div class="banners">
-          <div class="banner" style="--i:0"><img src="/assets/icon-180.png" alt="" width="32" height="32"><div><b>Ask the guest to pay</b><span>3 days left to send the request</span></div></div>
-          <div class="banner" style="--i:1"><img src="/assets/icon-180.png" alt="" width="32" height="32"><div><b>The guest's 24 hours are up</b><span>File with AirCover now</span></div></div>
+        <div class="notif-stack" data-rotate="3200" aria-hidden="true">
+          <div class="notif" data-pos="0"><img src="/assets/icon-180.png" alt="" width="38" height="38"><div><p class="notif-head"><b>Host Cover</b><span>Check-in day</span></p><p class="notif-body">Sandpiper Cottage check-in today. Take pre-stay photos.</p></div></div>
+          <div class="notif" data-pos="1"><img src="/assets/icon-180.png" alt="" width="38" height="38"><div><p class="notif-head"><b>Host Cover</b><span>Checkout day</span></p><p class="notif-body">Sandpiper Cottage checkout is at 11:00 AM. Start your sweep before the cleaner arrives.</p></div></div>
+          <div class="notif" data-pos="2"><img src="/assets/icon-180.png" alt="" width="38" height="38"><div><p class="notif-head"><b>Host Cover</b><span>Day 8</span></p><p class="notif-body">4 days left to ask Jordan to pay for Sandpiper Cottage.</p></div></div>
+          <div class="notif" data-pos="3"><img src="/assets/icon-180.png" alt="" width="38" height="38"><div><p class="notif-head"><b>Host Cover</b><span>Day 9</span></p><p class="notif-body">Did Jordan pay the $420 request? If not, file with AirCover now.</p></div></div>
+          <div class="notif" data-pos="3"><img src="/assets/icon-180.png" alt="" width="38" height="38"><div><p class="notif-head"><b>Host Cover</b><span>Day 13</span></p><p class="notif-body">Airbnb asks for evidence within 14 days of the damage. File with AirCover for Sandpiper Cottage today.</p></div></div>
+          <div class="notif" data-pos="3"><img src="/assets/icon-180.png" alt="" width="38" height="38"><div><p class="notif-head"><b>Host Cover</b><span>Sunday</span></p><p class="notif-body">3 stays this week, 1 open claim.</p></div></div>
         </div>
       </div>
     </figure>
@@ -334,7 +338,7 @@
   </div>
 </section>
 
-<script src="/assets/landing.js?v=d6eaf73319" defer></script>
+<script src="/assets/landing.js?v=5b038c5190" defer></script>
 
 </main>
 <footer class="site"><div class="wrap">
